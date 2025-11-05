@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { LayoutDashboard, Users, Briefcase, BarChart3, Settings } from 'lucide-react';
 
 const Sidebar = ({ dashboardType, onDashboardSwitch }) => {
+  const [activeItem, setActiveItem] = useState('Dashboard');
+
   // Navigation items for each dashboard type
   const getNavItems = () => {
     if (dashboardType === 'applicant') {
@@ -25,9 +27,6 @@ const Sidebar = ({ dashboardType, onDashboardSwitch }) => {
 
   const navItems = getNavItems();
 
-  // Determine the active item (Dashboard is always active as main view)
-  const activeItem = dashboardType === 'applicant' ? 'Dashboard' : 'Dashboard';
-
   // User info based on dashboard type
   const userInfo = dashboardType === 'applicant' 
     ? { name: 'Maria Santos', role: 'maria.santos@email.com' }
@@ -38,6 +37,10 @@ const Sidebar = ({ dashboardType, onDashboardSwitch }) => {
 
   // Logo colors - using same gradient for consistency
   const logoGradient = 'from-purple-600 to-blue-600';
+
+  const handleNavClick = (itemName) => {
+    setActiveItem(itemName);
+  };
 
   return (
     <div className="fixed left-0 top-0 w-64 h-screen bg-white border-r border-gray-200 p-6 flex flex-col z-50 shadow-sm">
@@ -60,6 +63,7 @@ const Sidebar = ({ dashboardType, onDashboardSwitch }) => {
           return (
             <div
               key={item.name}
+              onClick={() => handleNavClick(item.name)}
               className={`px-4 py-3 rounded-lg cursor-pointer transition flex items-center gap-3 ${
                 isActive
                   ? 'bg-blue-50 text-blue-600 font-semibold shadow-sm'
@@ -93,7 +97,7 @@ const Sidebar = ({ dashboardType, onDashboardSwitch }) => {
         {/* Version/Mode Indicator */}
         <div className="mt-3 text-center text-xs text-gray-500">
           <span className="inline-block px-2 py-1 bg-gray-100 rounded text-gray-700">
-            {dashboardType === 'applicant' ? '👤 Applicant' : '🏢 Company'}
+            {dashboardType === 'applicant' ? 'Applicant' : 'Company'}
           </span>
         </div>
       </div>
