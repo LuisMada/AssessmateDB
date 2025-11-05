@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronRight, Award, TrendingUp, Zap } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import Sidebar from './Sidebar';
 
-const ApplicantDashboard = () => {
+const ApplicantDashboard = ({ onDashboardSwitch }) => {
   const [scrollPosition, setScrollPosition] = useState(0);
   const [animateCharts, setAnimateCharts] = useState(false);
 
@@ -101,35 +102,8 @@ const ApplicantDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex">
-      {/* Sidebar */}
-      <div className="fixed left-0 top-0 w-64 h-screen bg-white border-r border-gray-200 p-6 flex flex-col z-50">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
-            AD
-          </div>
-          <div className="font-semibold text-gray-900">Applicant Hub</div>
-        </div>
-        <nav className="space-y-2 flex-1">
-          {['Dashboard', 'Tests', 'Feedback', 'Growth', 'Settings'].map((item) => (
-            <div
-              key={item}
-              className={`px-4 py-3 rounded-lg cursor-pointer transition ${
-                item === 'Dashboard'
-                  ? 'bg-blue-50 text-blue-600 font-semibold'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              {item}
-            </div>
-          ))}
-        </nav>
-        <div className="border-t border-gray-200 pt-4">
-          <div className="px-4 py-3 rounded-lg bg-gray-50 text-gray-700 text-sm">
-            <p className="font-semibold">Maria Santos</p>
-            <p className="text-gray-500 text-xs">maria.santos@email.com</p>
-          </div>
-        </div>
-      </div>
+      {/* Unified Sidebar */}
+      <Sidebar dashboardType="applicant" onDashboardSwitch={onDashboardSwitch} />
 
       {/* Main Content */}
       <div className="ml-64 min-h-screen flex-1">

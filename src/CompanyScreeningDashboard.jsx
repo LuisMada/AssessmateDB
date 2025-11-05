@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, Briefcase, X, CheckCircle, Clock, Target } from 'lucide-react';
+import { CheckCircle, Clock, Target } from 'lucide-react';
+import Sidebar from './Sidebar';
 
-const CompanyScreeningDashboard = () => {
+const CompanyScreeningDashboard = ({ onDashboardSwitch }) => {
   const [animateCards, setAnimateCards] = useState(false);
   const [activeFilter, setActiveFilter] = useState(null);
 
@@ -118,38 +119,8 @@ const CompanyScreeningDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex">
-      {/* Sidebar */}
-      <div className="fixed left-0 top-0 w-64 h-screen bg-white border-r border-gray-200 p-6 flex flex-col z-50">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white font-bold text-sm">
-            CS
-          </div>
-          <div className="font-semibold text-gray-900">Company Hub</div>
-        </div>
-        <nav className="space-y-2 flex-1">
-          {['Dashboard', 'Companies', 'Screening', 'Analytics', 'Settings'].map((item) => (
-            <div
-              key={item}
-              className={`px-4 py-3 rounded-lg cursor-pointer transition ${
-                item === 'Screening'
-                  ? 'bg-blue-50 text-blue-600 font-semibold'
-                  : 'text-gray-600 hover:bg-gray-50'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                {item === 'Screening' && <Briefcase size={16} />}
-                {item}
-              </div>
-            </div>
-          ))}
-        </nav>
-        <div className="border-t border-gray-200 pt-4">
-          <div className="px-4 py-3 rounded-lg bg-gray-50 text-gray-700 text-sm">
-            <p className="font-semibold">TechCorp Inc.</p>
-            <p className="text-gray-500 text-xs">Hiring Manager</p>
-          </div>
-        </div>
-      </div>
+      {/* Unified Sidebar */}
+      <Sidebar dashboardType="company" onDashboardSwitch={onDashboardSwitch} />
 
       {/* Main Content */}
       <div className="ml-64 min-h-screen flex-1">
@@ -179,7 +150,7 @@ const CompanyScreeningDashboard = () => {
                     onClick={() => setActiveFilter(filter.label)}
                   >
                     {filter.label}
-                    {filter.active && <X size={14} className="inline ml-2" />}
+                    {filter.active && <span className="inline ml-2">✕</span>}
                   </div>
                 ))}
               </div>
